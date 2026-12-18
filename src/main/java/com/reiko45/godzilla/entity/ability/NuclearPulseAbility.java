@@ -15,7 +15,12 @@ import javax.annotation.Nullable;
 /** Heisei Godzilla's nuclear pulse: a burst of energy from the whole body when enemies get too close. */
 public class NuclearPulseAbility extends KaijuAbility {
     public NuclearPulseAbility() {
-        super("nuclear_pulse", 20, 10, 500, "charge", "pulse");
+        this("charge", "pulse");
+    }
+
+    /** With a kaiju's own crouch and burst animation names. */
+    public NuclearPulseAbility(String chargeAnim, String activeAnim) {
+        super("nuclear_pulse", 20, 10, 500, chargeAnim, activeAnim);
         this.minRange = 0;
         this.maxRange = 5;
         this.useChance = 0.04f;

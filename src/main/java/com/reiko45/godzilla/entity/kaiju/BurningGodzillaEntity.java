@@ -29,6 +29,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.phys.Vec3;
+import com.reiko45.godzilla.entity.KaijuEntity;
+import com.reiko45.godzilla.entity.KaijuPart;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -43,6 +48,8 @@ import java.util.List;
  */
 public class BurningGodzillaEntity extends GodzillaEntity {
     private static final EntityDataAccessor<Float> DATA_HEAT = SynchedEntityData.defineId(BurningGodzillaEntity.class, EntityDataSerializers.FLOAT);
+    private static final RawAnimation HURT = RawAnimation.begin().thenPlay("hurt");
+    private int lastHurtAnim = -100;
 
     private boolean meltedDown;
 
@@ -62,9 +69,43 @@ public class BurningGodzillaEntity extends GodzillaEntity {
                 .damage(22f, 4).blocks(3.0f, true).sounds(ModSounds.ATOMIC_BREATH_CHARGE, ModSounds.ATOMIC_BREATH_FIRE)
                 .chargeParticle(ParticleTypes.FLAME).nuclear()
                 .range(4, 48));
-        list.add(new TailSwipeAbility());
+        // Reiko's model has its own wind-up and crouch clips for these.
+        list.add(new TailSwipeAbility("tail_charge", "tail"));
         list.add(new RoarAbility(ModSounds.GODZILLA_ROAR));
-        list.add(new NuclearPulseAbility());
+        list.add(new NuclearPulseAbility("pulse_charge", "pulse"));
+    }
+
+    /** Hit boxes for Reiko's model: the head, and a long tail that trails along the ground. */
+    @Override
+    protected KaijuPart[] createParts() {
+        return new KaijuPart[]{
+                new KaijuPart(this, "head", 2.0f, 1.6f, new Vec3(0, 8.1, 1.5), 1.5f),
+                new KaijuPart(this, "tail", 2.6f, 2.6f, new Vec3(0, 0.6, -4.0), 0.8f),
+                new KaijuPart(this, "tail_mid", 2.0f, 1.6f, new Vec3(-0.5, 0.2, -8.0), 0.7f),
+                new KaijuPart(this, "tail_tip", 1.6f, 1.0f, new Vec3(-0.8, 0.1, -12.0), 0.6f)
+        };
+    }
+
+    /** The mouth of Reiko's model. */
+    @Override
+    protected Vec3 beamLocalOffset(int index) {
+        return new Vec3(0, 8.45, 2.7);
+    }
+
+    @Override
+    protected void addTriggerableAnims(AnimationController<KaijuEntity> action) {
+        action.triggerableAnim("hurt", HURT);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        // A heavy hit makes him recoil, unless he's in the middle of an attack.
+        if (hurt && !level().isClientSide && amount >= 10f && getActiveAbility() == null && tickCount - lastHurtAnim > 60) {
+            lastHurtAnim = tickCount;
+            triggerAnim("action", "hurt");
+        }
+        return hurt;
     }
 
     @Override

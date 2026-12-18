@@ -12,7 +12,12 @@ import javax.annotation.Nullable;
 /** A spinning tail strike that hits everything close by and flings it away. */
 public class TailSwipeAbility extends KaijuAbility {
     public TailSwipeAbility() {
-        super("tail_swipe", 6, 16, 160, "charge", "tail");
+        this("charge", "tail");
+    }
+
+    /** With a kaiju's own wind-up and swing animation names. */
+    public TailSwipeAbility(String chargeAnim, String activeAnim) {
+        super("tail_swipe", 6, 16, 160, chargeAnim, activeAnim);
         this.minRange = 0;
         this.maxRange = 6;
         this.useChance = 0.06f;

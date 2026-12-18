@@ -1177,10 +1177,15 @@ public abstract class KaijuEntity extends PathfinderMob implements GeoEntity, Be
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 5, this::mainAnimation));
-        controllers.add(new AnimationController<>(this, "action", 2, state -> PlayState.STOP)
+        AnimationController<KaijuEntity> action = new AnimationController<>(this, "action", 2, state -> PlayState.STOP)
                 .triggerableAnim("attack", ATTACK)
-                .triggerableAnim("roar", ROAR));
+                .triggerableAnim("roar", ROAR);
+        addTriggerableAnims(action);
+        controllers.add(action);
     }
+
+    /** Extra one-shot animations a kaiju's model has (played with {@code triggerAnim("action", name)}). */
+    protected void addTriggerableAnims(AnimationController<KaijuEntity> action) {}
 
     protected PlayState mainAnimation(AnimationState<KaijuEntity> state) {
         KaijuAbility ability = getActiveAbility();

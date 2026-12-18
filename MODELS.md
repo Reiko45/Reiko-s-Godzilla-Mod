@@ -28,11 +28,11 @@ Reiko's Blockbench models are in for everything here. Heisei Godzilla's was buil
 
 ## Phase 2: Heisei
 
-`burning_godzilla` is a copy of Reiko's Heisei Godzilla model with a burning texture and glow for now. A model of his own goes in under the same name, built like Heisei Godzilla (scale 2.0).
+`burning_godzilla` is Reiko's own model (v0.5.7). It was built at its 19.2-block size in game and halved to the 9.6-block build height, like Heisei Godzilla. Its tail trails along the ground, so he's much longer than Heisei Godzilla.
 
 | Model file | Monster | Build height (Blockbench) | In game (blocks) |
 | --- | --- | --- | --- |
-| `burning_godzilla` | Burning Godzilla | 9.6 blocks (154 px) | 19.2 tall · 21.2 long · 8.6 wide |
+| `burning_godzilla` | Burning Godzilla | 9.6 blocks (154 px) | 19.2 tall · 32.7 long · 9.5 wide |
 | `godzilla_junior` | Baby Godzilla | 9.6 blocks (154 px) | 2.4 tall · 2.6 long · 1.1 wide |
 | `godzilla_junior` | Little Godzilla | 9.6 blocks (154 px) | 4.3 tall · 4.8 long · 1.9 wide |
 | `godzilla_junior` | Godzilla Junior | 9.6 blocks (154 px) | 7.7 tall · 8.5 long · 3.4 wide |
