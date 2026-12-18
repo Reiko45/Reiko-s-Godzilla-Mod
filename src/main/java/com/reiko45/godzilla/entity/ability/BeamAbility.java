@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -252,6 +253,12 @@ public class BeamAbility extends KaijuAbility {
             Vec3 dir = aim[i].subtract(origin);
             if (dir.lengthSqr() < 1.0E-4) dir = kaiju.getLookAngle();
             dir = dir.normalize();
+            // At point-blank range the target's centre can sit behind the mouth; never fire back through the body.
+            Vec3 facing = Vec3.directionFromRotation(0, kaiju.yBodyRot);
+            if (pilotAim == null && dir.dot(facing) < 0.2) {
+                Vec3 look = kaiju.getLookAngle();
+                dir = look.dot(facing) > 0.2 ? look : facing.add(0, Mth.clamp(dir.y, -0.6, 0.6), 0).normalize();
+            }
             Vec3 far = origin.add(dir.scale(range));
             BlockHitResult hit = level.clip(new ClipContext(origin, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, kaiju));
             Vec3 end = hit.getType() == HitResult.Type.MISS ? far : hit.getLocation();

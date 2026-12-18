@@ -65,7 +65,7 @@ public class BurningGodzillaEntity extends GodzillaEntity {
 
     @Override
     protected void registerAbilities(List<KaijuAbility> list) {
-        list.add(new BeamAbility("infinite_heat_ray", BeamStyle.INFINITE_HEAT, 1, 1.2f, ModDamageTypes.INFINITE_HEAT_RAY, 30, 70, 160)
+        list.add(new BeamAbility("infinite_heat_ray", BeamStyle.INFINITE_HEAT, 1, 1.0f, ModDamageTypes.INFINITE_HEAT_RAY, 30, 70, 160)
                 .damage(22f, 4).blocks(3.0f, true).sounds(ModSounds.ATOMIC_BREATH_CHARGE, ModSounds.ATOMIC_BREATH_FIRE)
                 .chargeParticle(ParticleTypes.FLAME).nuclear()
                 .range(4, 48));

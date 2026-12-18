@@ -109,6 +109,22 @@ public final class BeamRenderer {
                         }
                     }
                 }
+                case STREAM -> {
+                    // One solid ray: a white-hot core inside a glow that ripples down the beam like pouring heat.
+                    int segments = Math.max(8, (int) (length / 1.0));
+                    Vec3 prev = from;
+                    float prevRipple = ripple(time, 0);
+                    for (int s = 1; s <= segments; s++) {
+                        Vec3 next = from.lerp(to, (double) s / segments);
+                        float nextRipple = ripple(time, s);
+                        // Tapered pieces, so the ripple flows smoothly instead of stepping.
+                        cone(poseStack, consumer, prev, next, width * 2.0f * prevRipple, width * 2.0f * nextRipple, r, g, b, 0.18f);
+                        cone(poseStack, consumer, prev, next, width * 1.3f * prevRipple, width * 1.3f * nextRipple, r, g, b, 0.38f);
+                        prev = next;
+                        prevRipple = nextRipple;
+                    }
+                    tube(poseStack, consumer, from, to, width * 0.7f * pulse, style.coreR, style.coreG, style.coreB, 0.9f);
+                }
                 default -> straight(poseStack, consumer, from, to, width, pulse, r, g, b, style);
             }
         }
@@ -121,8 +137,18 @@ public final class BeamRenderer {
         tube(poseStack, consumer, from, to, width * 0.7f, style.coreR, style.coreG, style.coreB, 0.95f);
     }
 
+    private static float ripple(float time, int segment) {
+        return 0.9f + 0.1f * Mth.sin(time * 0.9f - segment * 0.45f);
+    }
+
     /** An open prism from {@code from} to {@code to}, in coordinates relative to the current pose. */
     private static void tube(PoseStack poseStack, VertexConsumer consumer, Vec3 from, Vec3 to, float radius,
+                             float r, float g, float b, float a) {
+        cone(poseStack, consumer, from, to, radius, radius, r, g, b, a);
+    }
+
+    /** Like {@link #tube}, but the radius changes from {@code r0} at the start to {@code r1} at the end. */
+    private static void cone(PoseStack poseStack, VertexConsumer consumer, Vec3 from, Vec3 to, float r0, float r1,
                              float r, float g, float b, float a) {
         Vec3 d = to.subtract(from);
         float length = (float) d.length();
@@ -136,12 +162,12 @@ public final class BeamRenderer {
         for (int s = 0; s < SIDES; s++) {
             double a0 = s * Math.PI * 2 / SIDES;
             double a1 = (s + 1) * Math.PI * 2 / SIDES;
-            float x0 = (float) Math.cos(a0) * radius, y0 = (float) Math.sin(a0) * radius;
-            float x1 = (float) Math.cos(a1) * radius, y1 = (float) Math.sin(a1) * radius;
-            consumer.addVertex(m, x0, y0, 0).setColor(r, g, b, a);
-            consumer.addVertex(m, x1, y1, 0).setColor(r, g, b, a);
-            consumer.addVertex(m, x1, y1, length).setColor(r, g, b, a);
-            consumer.addVertex(m, x0, y0, length).setColor(r, g, b, a);
+            float c0 = (float) Math.cos(a0), s0 = (float) Math.sin(a0);
+            float c1 = (float) Math.cos(a1), s1 = (float) Math.sin(a1);
+            consumer.addVertex(m, c0 * r0, s0 * r0, 0).setColor(r, g, b, a);
+            consumer.addVertex(m, c1 * r0, s1 * r0, 0).setColor(r, g, b, a);
+            consumer.addVertex(m, c1 * r1, s1 * r1, length).setColor(r, g, b, a);
+            consumer.addVertex(m, c0 * r1, s0 * r1, length).setColor(r, g, b, a);
         }
         poseStack.popPose();
     }

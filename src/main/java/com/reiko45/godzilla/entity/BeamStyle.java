@@ -16,7 +16,7 @@ public enum BeamStyle {
     /** Heisei Godzilla's Red Spiral Ray after absorbing Fire Rodan's energy. */
     SPIRAL_RED(1.0f, 0.12f, 0.08f, 1.0f, 0.85f, 0.45f, Shape.SPIRAL),
     /** Burning Godzilla's Infinite Heat Ray. */
-    INFINITE_HEAT(1.0f, 0.3f, 0.05f, 1.0f, 0.9f, 0.6f, Shape.SPIRAL),
+    INFINITE_HEAT(1.0f, 0.3f, 0.05f, 1.0f, 0.8f, 0.45f, Shape.STREAM),
     /** Fire Rodan's Uranium Heat Beam. */
     URANIUM(1.0f, 0.55f, 0.1f, 1.0f, 0.95f, 0.7f),
     /** SpaceGodzilla's homing Corona Beam: it arcs toward its target. */
@@ -91,7 +91,8 @@ public enum BeamStyle {
     /** Nanometal rail cannons and harpoons (Vultures, Mechagodzilla City). */
     NANOMETAL(0.6f, 0.75f, 0.85f, 0.95f, 1.0f, 1.0f);
 
-    public enum Shape { STRAIGHT, JAGGED, RAINBOW, SPIRAL, CURVED, RINGS }
+    /** STREAM: one solid ray whose glow ripples down its length (Burning Godzilla's Infinite Heat Ray). */
+    public enum Shape { STRAIGHT, JAGGED, RAINBOW, SPIRAL, CURVED, RINGS, STREAM }
 
     public final float r, g, b, coreR, coreG, coreB;
     public final Shape shape;
