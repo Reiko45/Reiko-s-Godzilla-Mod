@@ -27,7 +27,12 @@ public class KaijuRenderer<T extends KaijuEntity> extends GeoEntityRenderer<T> {
     @Override
     public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int packedLight) {
         super.render(entity, entityYaw, partialTick, poseStack, buffers, packedLight);
-        BeamRenderer.renderBeams(entity, partialTick, poseStack, buffers);
+        if (drawBeams(entity)) BeamRenderer.renderBeams(entity, partialTick, poseStack, buffers);
+    }
+
+    /** Whether to draw this kaiju's beams as glowing tubes (false when a renderer draws them with a model). */
+    protected boolean drawBeams(T entity) {
+        return true;
     }
 
     /** Icy blue while freezing, orange while Burning Godzilla melts down, and so on. */

@@ -28,7 +28,7 @@ Reiko's Blockbench models are in for everything here. Heisei Godzilla's was buil
 
 ## Phase 2: Heisei
 
-`burning_godzilla` is Reiko's own model (v0.5.7). It was built at its 19.2-block size in game and halved to the 9.6-block build height, like Heisei Godzilla. Its tail trails along the ground, so he's much longer than Heisei Godzilla.
+`burning_godzilla` is Reiko's own model (v0.5.7). His Infinite Heat Ray is Reiko's `burning_godzilla_heat_ray` effect model (v0.5.9, in `geo/effect/`, `animations/effect/` and `textures/effect/`): built 24 blocks long down -Z from the mouth at in-game size, it is stretched to wherever the ray hits and leaves from the mouth as the head moves. It was built at its 19.2-block size in game and halved to the 9.6-block build height, like Heisei Godzilla. Its tail trails along the ground, so he's much longer than Heisei Godzilla.
 
 | Model file | Monster | Build height (Blockbench) | In game (blocks) |
 | --- | --- | --- | --- |
