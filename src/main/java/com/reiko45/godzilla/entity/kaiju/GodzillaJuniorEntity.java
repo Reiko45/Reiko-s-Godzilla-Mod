@@ -201,6 +201,13 @@ public class GodzillaJuniorEntity extends TameableKaijuEntity {
     }
 
     @Override
+    public void playAmbientSound() {
+        super.playAmbientSound();
+        // Baby Godzilla chirps along with his call.
+        if (getVariant() == BABY && !level().isClientSide) triggerAnim("action", "roar");
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
         return getVariant() == BABY ? SoundEvents.TURTLE_AMBIENT_LAND : ModSounds.GODZILLA_ROAR.get();
     }

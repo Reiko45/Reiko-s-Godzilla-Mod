@@ -33,7 +33,7 @@ Reiko's Blockbench models are in for everything here. Heisei Godzilla's was buil
 | Model file | Monster | Build height (Blockbench) | In game (blocks) |
 | --- | --- | --- | --- |
 | `burning_godzilla` | Burning Godzilla | 9.6 blocks (154 px) | 19.2 tall · 32.7 long · 9.5 wide |
-| `godzilla_junior` | Baby Godzilla | 9.6 blocks (154 px) | 2.4 tall · 2.6 long · 1.1 wide |
+| `godzilla_baby` | Baby Godzilla (Reiko's model, v0.5.10) | 9.6 blocks (154 px) | 2.4 tall · 2.6 long · 1.1 wide |
 | `godzilla_junior` | Little Godzilla | 9.6 blocks (154 px) | 4.3 tall · 4.8 long · 1.9 wide |
 | `godzilla_junior` | Godzilla Junior | 9.6 blocks (154 px) | 7.7 tall · 8.5 long · 3.4 wide |
 | `biollante_flower` | Biollante (rose) | 12.6 blocks (202 px) | 9.5 tall · 10.2 long · 10.2 wide |

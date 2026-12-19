@@ -57,7 +57,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.MASER_TANK.get(), ctx -> new GeoBeamRenderer<>(ctx, NamedGeoModel.fixed("maser_tank"), 1.4f));
 
         // Phase 2: Heisei
-        event.registerEntityRenderer(ModEntities.GODZILLA_JUNIOR.get(), ctx -> new KaijuRenderer<>(ctx, NamedGeoModel.fixed("godzilla_junior"), 1.0f));
+        // Baby Godzilla has Reiko's own model; Little Godzilla and Godzilla Junior share the godzilla_junior one.
+        event.registerEntityRenderer(ModEntities.GODZILLA_JUNIOR.get(), ctx -> new KaijuRenderer<>(ctx,
+                new NamedGeoModel<GodzillaJuniorEntity>(g -> g.getVariant() == GodzillaJuniorEntity.BABY ? "godzilla_baby" : "godzilla_junior"), 1.0f));
         event.registerEntityRenderer(ModEntities.BIOLLANTE.get(), ctx -> new KaijuRenderer<>(ctx,
                 new NamedGeoModel<BiollanteEntity>(b -> b.getVariant() == BiollanteEntity.PLANT_BEAST ? "biollante_plant" : "biollante_flower"), 4.0f));
         event.registerEntityRenderer(ModEntities.BATTRA_LARVA.get(), ctx -> new KaijuRenderer<>(ctx,
